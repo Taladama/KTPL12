@@ -2,7 +2,8 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { CheckCircle2, XCircle, ArrowRight, RotateCcw, AlertTriangle, Check, X } from 'lucide-react';
-import { rawQuestions, Question, MultipleChoiceQuestion, TrueFalseQuestion } from './data';
+import { rawQuestions, Question, MultipleChoiceQuestion, TrueFalseQuestion, TrueFalseStatement } from './data';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 
 // --- Utility Functions ---
 function cn(...inputs: ClassValue[]) {
@@ -168,6 +169,7 @@ export default function App() {
             </button>
           </div>
         </div>
+        <SpeedInsights />
       </div>
     );
   }
@@ -235,6 +237,7 @@ export default function App() {
             </button>
           </div>
         </div>
+        <SpeedInsights />
       </div>
     );
   }
@@ -322,6 +325,7 @@ export default function App() {
             </div>
           ))}
         </main>
+        <SpeedInsights />
       </div>
     );
   }
@@ -542,8 +546,7 @@ export default function App() {
         </aside>
 
       </div>
+      <SpeedInsights />
     </div>
   );
 }
-
-
