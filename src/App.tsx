@@ -53,10 +53,10 @@ export default function App() {
     if (onlyMistakes) {
       qsToPlay = rawQuestions.filter((q) => {
         if (q.type === 'multiple-choice') {
-          return state.mcAnswers[q.id] !== undefined && state.mcAnswers[q.id] !== q.correctOptionIndex;
+          return state.mcAnswers[q.id] !== q.correctOptionIndex;
         } else {
           return q.statements.some(
-            (stmt) => state.tfAnswers[q.id]?.[stmt.id] !== undefined && state.tfAnswers[q.id]?.[stmt.id] !== stmt.isTrue
+            (stmt) => state.tfAnswers[q.id]?.[stmt.id] !== stmt.isTrue
           );
         }
       });
@@ -140,7 +140,6 @@ export default function App() {
   };
 
   const onTFSelect = (questionId: string, statementId: string, value: boolean) => {
-    if (state.tfAnswers[questionId]?.[statementId] !== undefined) return; // Prevent changing answer
     setState(prev => ({
       ...prev,
       tfAnswers: {
@@ -457,7 +456,7 @@ export default function App() {
                         </span>
                         <div className="flex gap-3 w-full sm:w-auto sm:self-start">
                           <button
-                            disabled={ans !== undefined}
+                            disabled={allAnswered && flashState}
                             onClick={() => onTFSelect(currentQ.id, stmt.id, true)}
                             className={cn(
                               "flex-1 sm:w-28 py-3 sm:py-2.5 rounded-xl text-sm font-bold transition-all border",
@@ -469,7 +468,7 @@ export default function App() {
                             ĐÚNG
                           </button>
                           <button
-                             disabled={ans !== undefined}
+                             disabled={allAnswered && flashState}
                              onClick={() => onTFSelect(currentQ.id, stmt.id, false)}
                              className={cn(
                               "flex-1 sm:w-28 py-3 sm:py-2.5 rounded-xl text-sm font-bold transition-all border",
