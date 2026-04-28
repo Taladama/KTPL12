@@ -2,7 +2,8 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { CheckCircle2, XCircle, ArrowRight, RotateCcw, AlertTriangle, Check, X } from 'lucide-react';
-import { rawQuestions, Question, MultipleChoiceQuestion, TrueFalseQuestion } from './data';
+import { rawQuestions, Question, MultipleChoiceQuestion, TrueFalseQuestion, TrueFalseStatement } from './data';
+import { Analytics } from '@vercel/analytics/react';
 
 // --- Utility Functions ---
 function cn(...inputs: ClassValue[]) {
@@ -154,7 +155,9 @@ export default function App() {
 
   if (state.mode === 'welcome') {
     return (
-      <div className="flex flex-col h-screen w-full bg-slate-50 text-slate-900 font-sans items-center justify-center p-4">
+      <>
+        <Analytics />
+        <div className="flex flex-col h-screen w-full bg-slate-50 text-slate-900 font-sans items-center justify-center p-4">
         <div className="max-w-md w-full bg-white rounded-2xl p-8 border border-slate-200 shadow-sm text-center">
           <div className="w-16 h-16 bg-indigo-600 rounded-xl flex items-center justify-center text-white font-bold text-2xl mx-auto mb-6">12</div>
           <h1 className="text-2xl font-bold leading-tight mb-2">ÔN TẬP GDKT-PL</h1>
@@ -169,6 +172,7 @@ export default function App() {
           </div>
         </div>
       </div>
+      </>
     );
   }
 
@@ -194,7 +198,9 @@ export default function App() {
     });
 
     return (
-      <div className="flex flex-col min-h-screen w-full bg-slate-50 text-slate-900 font-sans py-12 px-4 items-center justify-center">
+      <>
+        <Analytics />
+        <div className="flex flex-col min-h-screen w-full bg-slate-50 text-slate-900 font-sans py-12 px-4 items-center justify-center">
         <div className="max-w-2xl w-full bg-white rounded-2xl p-8 border border-slate-200 shadow-sm text-center">
           <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 mb-6">
             <CheckCircle2 size={40} />
@@ -236,12 +242,15 @@ export default function App() {
           </div>
         </div>
       </div>
+      </>
     );
   }
 
   if (state.mode === 'review_all') {
     return (
-      <div className="flex flex-col min-h-screen w-full bg-slate-50 text-slate-900 font-sans overflow-y-auto">
+      <>
+        <Analytics />
+        <div className="flex flex-col min-h-screen w-full bg-slate-50 text-slate-900 font-sans overflow-y-auto">
         <header className="flex items-center justify-between px-8 py-4 bg-white border-b border-slate-200 shadow-sm sticky top-0 z-10">
           <div className="flex items-center gap-4">
             <div className="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold">12</div>
@@ -323,13 +332,16 @@ export default function App() {
           ))}
         </main>
       </div>
+      </>
     );
   }
 
   if (!currentQ) return null;
 
   return (
-    <div className="flex flex-col h-screen w-full bg-slate-50 text-slate-900 font-sans overflow-hidden">
+    <>
+      <Analytics />
+      <div className="flex flex-col h-screen w-full bg-slate-50 text-slate-900 font-sans overflow-hidden">
       <header className="flex items-center justify-between px-4 sm:px-8 py-4 bg-white border-b border-slate-200 shadow-sm shrink-0">
         <div className="flex items-center gap-4">
           <div className="hidden sm:flex w-10 h-10 bg-indigo-600 rounded-lg items-center justify-center text-white font-bold">12</div>
@@ -543,6 +555,7 @@ export default function App() {
 
       </div>
     </div>
+    </>
   );
 }
 
